@@ -31,7 +31,7 @@ environment = SubResource("Environment_1bvp3")
 [node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=1241159320]
 
 [node name="Alice" parent="." unique_id=1284997488 instance=ExtResource("9_alice")]
-transform = Transform3D(-5.5950576e-08, 0, -1.28, 0, 1.28, 0, 1.28, 0, -5.5950576e-08, -2.3298578, 0.77590764, 130.00351)
+transform = Transform3D(-1.2781999, 0, 0.06785844, 0, 1.28, 0, -0.06785844, 0, -1.2781999, -0.64152026, 0.77590764, 130.00351)
 max_messages = 5
 death_linger = 1.0
 talk_radius = 4.8
@@ -51,31 +51,31 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.373108, 0, 39.873947)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -116.95927, -0.02957344, 154.98538)
 
 [node name="TransistorEnemy" parent="." unique_id=454747917 instance=ExtResource("6_272bh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -70.35459, 0.01683861, 133.17218)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -53.580593, 0.01683861, 139.82568)
 
 [node name="TransistorEnemy2" parent="." unique_id=974121038 instance=ExtResource("6_272bh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -70.56956, 0.01683861, 145.6531)
 
 [node name="TransistorEnemy3" parent="." unique_id=378720003 instance=ExtResource("6_272bh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -96.22706, 0.01683861, 106.98732)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -94.78914, 0.01683861, 134.73915)
 
 [node name="TransistorEnemy4" parent="." unique_id=878865423 instance=ExtResource("6_272bh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -84.73138, 0.01683861, 113.543434)
 
 [node name="TransistorEnemy5" parent="." unique_id=1109685346 instance=ExtResource("6_272bh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -49.997147, 0.01683861, 112.949715)
+transform = Transform3D(0.9992664, 0, 0.038300484, 0, 1, 0, -0.038300484, 0, 0.9992664, -14.547271, 0.01683861, 141.74178)
 
 [node name="TransistorEnemy6" parent="." unique_id=170999703 instance=ExtResource("6_272bh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.755108, 0.01683861, 140.11823)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.03739, 0.01683861, 124.06842)
 
 [node name="ChargerEnemy" parent="." unique_id=687268797 instance=ExtResource("7_5vw27")]
 transform = Transform3D(-0.7108055, 0, -0.70338863, 0, 1, 0, 0.70338863, 0, -0.7108055, -73.67143, 0.016809464, 151.0554)
 
 [node name="DipEnemy" parent="." unique_id=101733732 instance=ExtResource("8_kek77")]
-transform = Transform3D(0.63442826, 0, -0.77298176, 0, 1, 0, 0.77298176, 0, 0.63442826, -49.59943, 0.7271363, 138.05344)
+transform = Transform3D(0.63442826, 0, -0.77298176, 0, 1, 0, 0.77298176, 0, 0.63442826, -18.34776, 0.7271363, 129.55455)
 
 [node name="DipEnemy3" parent="." unique_id=622968955 instance=ExtResource("8_kek77")]
-transform = Transform3D(0.78198177, 0, 0.6233013, 0, 1, 0, -0.6233013, 0, 0.78198177, -23.32697, 0.7271363, 113.867355)
+transform = Transform3D(0.19598985, 0, 0.98060584, 0, 1, 0, -0.98060584, 0, 0.19598985, -13.65191, 0.7271363, 121.17557)
 
 [node name="DipEnemy2" parent="." unique_id=47132160 instance=ExtResource("8_kek77")]
 transform = Transform3D(0.65111125, 0, 0.75898224, 0, 1, 0, -0.75898224, 0, 0.65111125, -73.29578, 0.7271363, 126.118996)

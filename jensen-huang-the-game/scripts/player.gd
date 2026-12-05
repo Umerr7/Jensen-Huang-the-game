@@ -54,8 +54,9 @@ enum State { IDLE_UNARMED, WALK, IDLE, RUN, SPRINT, STRAFE_LEFT, STRAFE_RIGHT, R
 @export var move_threshold : float = 0.5
 
 @onready var anim_player : AnimationPlayer = $jensen/AnimationPlayer
-@onready var held_weapon : Node3D = get_node_or_null("jensen/AvatarRoot/GeneralSkeleton/BoneAttachment3D/Blaster")
-@onready var left_arm_ik : SkeletonModifier3D = get_node_or_null("jensen/AvatarRoot/GeneralSkeleton/LeftArmIK")
+@onready var model_skeleton : Skeleton3D = $jensen/Game_engine/GeneralSkeleton
+@onready var held_weapon : Node3D = get_node_or_null("jensen/Game_engine/GeneralSkeleton/BoneAttachment3D/Blaster")
+@onready var left_arm_ik : SkeletonModifier3D = get_node_or_null("jensen/Game_engine/GeneralSkeleton/LeftArmIK")
 
 var state : State = State.IDLE_UNARMED
 var _current_anim : String = ""
@@ -75,10 +76,11 @@ var _slam_damage : float = 0.0
 ## How long (s) a charger's hit throws Jensen before he gets control back.
 const knockback_duration := 0.35
 @onready var camera : Camera3D = $Head/Camera3D
-@onready var muzzle : Node3D = get_node_or_null("jensen/AvatarRoot/GeneralSkeleton/BoneAttachment3D/Blaster/Muzzle")
+@onready var muzzle : Node3D = get_node_or_null("jensen/Game_engine/GeneralSkeleton/BoneAttachment3D/Blaster/Muzzle")
 
 
 func _ready() -> void:
+	_adapt_model_skeleton()
 	super()
 	add_to_group("player")      # enemies look for this group to find their target
 	collision_mask |= 2         # bump into enemies (they live on physics layer 2)
@@ -90,6 +92,16 @@ func _ready() -> void:
 	# Sound: level music + board hum.
 	GameAudio.music(self, "gameplay", 3.5)    # slow fade-in, crossfading with the intro song
 	GameAudio.ambience(self)
+
+
+func _adapt_model_skeleton() -> void:
+	model_skeleton.name = "GeneralSkeleton"
+	model_skeleton.unique_name_in_owner = true
+	var attachment := model_skeleton.get_node_or_null("BoneAttachment3D") as BoneAttachment3D
+	if attachment:
+		attachment.bone_name = "RightHand"
+		attachment.bone_idx = model_skeleton.find_bone("RightHand")
+
 
 func _unhandled_input(event: InputEvent) -> void:
 	if in_dialogue:
