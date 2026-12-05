@@ -33,6 +33,8 @@ func _ready() -> void:
 	_player.stream = video
 	_player.finished.connect(_finish)
 	_player.play()
+	if OS.has_feature("web"):
+		_skip_if_video_stalls()
 	if song:
 		_song_player = AudioStreamPlayer.new()
 		_song_player.stream = song
@@ -40,6 +42,13 @@ func _ready() -> void:
 		_song_player.bus = &"Music"
 		add_child(_song_player)
 		_song_player.play()
+
+
+func _skip_if_video_stalls() -> void:
+	var start_position := _player.stream_position
+	await get_tree().create_timer(2.0, true).timeout
+	if not _ending and (not _player.is_playing() or _player.stream_position <= start_position):
+		_finish()
 
 
 func _process(delta: float) -> void:
