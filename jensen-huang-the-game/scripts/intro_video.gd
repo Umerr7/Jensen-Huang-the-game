@@ -1,12 +1,11 @@
 # Plays the opening cutscene over the level the first time the game starts.
-# The game is paused underneath (music, Jensen, enemies all wait), then it
-# unpauses and removes itself. Dying / replaying doesn't show it again.
-# Space, Enter, Esc or a click skips it.
+# Web builds skip it to avoid downloading the video and reduce startup failures.
+# Space, Enter, Esc or a click skips it on desktop.
 extends CanvasLayer
 
-@export var video : VideoStream = preload("res://video/intro.ogv")
+@export_file("*.ogv") var video_path : String = "res://video/intro.ogv"
 ## Music played over the intro (the video itself has no sound). Empty = silent.
-@export var song : AudioStream
+@export_file("*.ogg") var song_path : String = "res://audio/Music/intro_song.ogg"
 ## Song volume in dB.
 @export var song_volume_db : float = -6.0
 ## Seconds the song takes to fade out when the intro ends or is skipped.
@@ -24,32 +23,35 @@ var _song_player : AudioStreamPlayer
 
 
 func _ready() -> void:
+	if OS.has_feature("web"):
+		queue_free()
+		return
 	if played:
 		queue_free()
 		return
 	played = true
 	process_mode = Node.PROCESS_MODE_ALWAYS     # keep running while the game is paused
 	get_tree().paused = true
-	_player.stream = video
+	var intro_stream := load(video_path) as VideoStream
+	if intro_stream == null:
+		push_error("Unable to load intro video: " + video_path)
+		get_tree().paused = false
+		queue_free()
+		return
+	_player.stream = intro_stream
 	_player.finished.connect(_finish)
 	_player.play()
-	if OS.has_feature("web"):
-		_skip_if_video_stalls()
-	if song:
+	if not song_path.is_empty():
+		var intro_song := load(song_path) as AudioStream
+		if intro_song == null:
+			push_error("Unable to load intro song: " + song_path)
+			return
 		_song_player = AudioStreamPlayer.new()
-		_song_player.stream = song
+		_song_player.stream = intro_song
 		_song_player.volume_db = song_volume_db
 		_song_player.bus = &"Music"
 		add_child(_song_player)
 		_song_player.play()
-
-
-func _skip_if_video_stalls() -> void:
-	var start_position := _player.stream_position
-	await get_tree().create_timer(2.0, true).timeout
-	if not _ending and (not _player.is_playing() or _player.stream_position <= start_position):
-		_finish()
-
 
 func _process(delta: float) -> void:
 	_age += delta

@@ -356,7 +356,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
 transform = Transform3D(0.9938431, 0.05613593, -0.09552221, -0.0015549437, 0.86912745, 0.49458548, 0.110785, -0.49139196, 0.86386377, 0.44879195, 0.17913914, 0.40328258)
 
 [node name="Collider" type="CollisionShape3D" parent="." unique_id=1701320797]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0850992, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0057034194, 1.0850992, -0.0010935068)
 shape = SubResource("CapsuleShape3D_lbgts")
 
 [node name="jensen" parent="." unique_id=254997866 instance=ExtResource("2_bkoda")]
