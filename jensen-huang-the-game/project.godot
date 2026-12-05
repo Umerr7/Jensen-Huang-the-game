@@ -67,6 +67,8 @@ freefly={
 3d/physics_engine="Jolt Physics"
 
 [rendering]
+scaling_3d/scale.web=0.7
+lights_and_shadows/directional_shadow/size.web=1024
 
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"

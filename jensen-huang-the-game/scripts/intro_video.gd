@@ -1,5 +1,4 @@
 # Plays the opening cutscene over the level the first time the game starts.
-# Web builds skip it to avoid downloading the video and reduce startup failures.
 # Space, Enter, Esc or a click skips it on desktop.
 extends CanvasLayer
 
@@ -23,9 +22,6 @@ var _song_player : AudioStreamPlayer
 
 
 func _ready() -> void:
-	if OS.has_feature("web"):
-		queue_free()
-		return
 	if played:
 		queue_free()
 		return

@@ -90,7 +90,9 @@ func _on_body_entered(body: Node) -> void:
 	_player = body
 	_talking = true
 	_freeze_player(true)
-	look_at(Vector3(body.global_position.x, global_position.y, body.global_position.z), Vector3.UP, true)
+	var _s := scale
+	look_at(Vector3(body.global_position.x, global_position.y, body.global_position.z), Vector3.UP)
+	scale = _s
 	GameEnding.transcript = [{"who": "Alice", "text": opening_line}]
 	_ui.open(opening_line, max_messages)
 	GameAudio.sfx(self, "reveal_sting", null, 0.0, 1.0, 0.0)
